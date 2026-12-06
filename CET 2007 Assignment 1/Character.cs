@@ -6,7 +6,24 @@ using System.Threading.Tasks;
 
 namespace CET_2007_Assignment_1
 {
-    internal class Character
+    internal abstract class Character
     {
+        public int health { get; set; }
+        public int damage { get; set; }
+        
+        public void TakeDamage(int damage)
+        {
+            health -= damage;
+        }
+        public void Attack(Character target)
+        {
+            target.TakeDamage(damage);
+        }
+
+    }
+    internal abstract class Player: Character
+    {
+        
+        
     }
 }
