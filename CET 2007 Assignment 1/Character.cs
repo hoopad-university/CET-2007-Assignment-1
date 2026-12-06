@@ -23,7 +23,28 @@ namespace CET_2007_Assignment_1
     }
     internal abstract class Player: Character
     {
-        
-        
+        public int id;
+        public int defence;
+        public string name;
+        public string type;
+
+        public bool startGame = false;
+        public bool GameStart()
+        {  return startGame = true; }
+
+        public void Defence(int damage)
+        {
+            health -= (damage - defence);
+        }
+        public abstract void SpecialMove();
+
+
     }
+
+    internal abstract class Enemy : Character
+    { 
+
+    }
+
 }
+
