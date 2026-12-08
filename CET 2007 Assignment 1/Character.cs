@@ -27,6 +27,7 @@ namespace CET_2007_Assignment_1
         public int defence;
         public string name;
         public string type;
+        public string specialAbility;
 
         public bool startGame = false;
         public bool GameStart()
