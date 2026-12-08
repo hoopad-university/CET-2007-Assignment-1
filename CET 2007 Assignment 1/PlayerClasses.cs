@@ -6,17 +6,37 @@ using System.Threading.Tasks;
 
 namespace CET_2007_Assignment_1
 {
-    internal class Knight : Player
+    public interface ISpecialAction
     {
-
+        void SpecialAction();
 
     }
 
-    internal class Mage : Player
+    internal class Knight : Player, ISpecialAction
     {
+
+
+
+        public void SpecialAction()
+        {
+
+        }
+
     }
 
-    internal class Archer : Player
+    internal class Mage : Player, ISpecialAction
     {
+        public void SpecialAction()
+        {
+
+        }
+    }
+
+    internal class Archer : Player, ISpecialAction
+    {
+        public void SpecialAction()
+        {
+
+        }
     }
 }

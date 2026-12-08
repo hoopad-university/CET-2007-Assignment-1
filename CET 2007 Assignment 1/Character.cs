@@ -36,7 +36,7 @@ namespace CET_2007_Assignment_1
         {
             health -= (damage - defence);
         }
-        public abstract void SpecialMove();
+       
 
 
     }
