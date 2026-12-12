@@ -25,21 +25,54 @@ namespace CET_2007_Assignment_1 // add try catch exception handling to this clas
         }
         public void Serialization(List<Character> characters)
         {
-            var options = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(characters, options);
-            File.WriteAllText(jsonPath, json);
-            fileExists = true;
-        }
-        public List<Character> Deserialization() // add exception handling
-        { 
-            if(fileExists)
+            try
             {
-                string jsonData = File.ReadAllText(jsonPath);
-                return JsonSerializer.Deserialize<List<Character>>(jsonData);
+                var options = new JsonSerializerOptions { WriteIndented = true };
+                string json = JsonSerializer.Serialize(characters, options);
+                File.WriteAllText(jsonPath, json);
+                fileExists = true;
             }
-            else 
+            catch (IOException e)
             {
+                Console.WriteLine(e.Message);
+            }
 
+            catch (JsonException e)
+            {
+                Console.WriteLine(e.Message);
+                
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+               
+            }
+        }
+        public List<Character> Deserialization(List<Character> characters) // add exception handling
+        {
+            try
+            {
+                if (fileExists)
+                {
+                    string jsonData = File.ReadAllText(jsonPath);
+                    return JsonSerializer.Deserialize<List<Character>>(jsonData);
+                }
+                else
+                {
+                    Serialization(characters);
+                    string jsonData = File.ReadAllText(jsonPath);
+                    return JsonSerializer.Deserialize<List<Character>>(jsonData);
+                }
+            }
+            catch (JsonException e)
+            {
+                Console.WriteLine(e.Message);
+                return new List<Character>();
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return new List<Character>();
             }
         }
     }

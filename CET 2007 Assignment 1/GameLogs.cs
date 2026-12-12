@@ -23,9 +23,22 @@ namespace CET_2007_Assignment_1
 
         public void Log(string message)
         {
-            string entry = "[" + DateTime.Now.ToString("HH:mm:ss") + "] " + message + "\n";
-            Console.WriteLine(entry);
-            File.AppendAllText(logPath, entry);
+            try
+            {
+                string entry = "[" + DateTime.Now.ToString("HH:mm:ss") + "] " + message + "\n";
+                Console.WriteLine(entry);
+                File.AppendAllText(logPath, entry);
+            }
+            
+            
+            catch (IOException e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("There has been an issue, logging information onto the system");
+            }
         }
 
     }

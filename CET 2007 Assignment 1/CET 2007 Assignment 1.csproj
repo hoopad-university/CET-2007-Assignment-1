@@ -76,6 +76,7 @@
   <ItemGroup>
     <Compile Include="Character.cs" />
     <Compile Include="CharacterLogs.cs" />
+    <Compile Include="CustomException.cs" />
     <Compile Include="GameLogs.cs" />
     <Compile Include="PlayerClasses.cs" />
     <Compile Include="Program.cs" />
