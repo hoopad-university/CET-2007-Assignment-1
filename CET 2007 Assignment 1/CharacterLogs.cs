@@ -23,7 +23,7 @@ namespace CET_2007_Assignment_1 // add try catch exception handling to this clas
                 instance = new CharacterLogs();
             return instance;
         }
-        public void Serialization(List<Character> characters)
+        public void Serialization(List<Player> characters)
         {
             try
             {
@@ -48,31 +48,31 @@ namespace CET_2007_Assignment_1 // add try catch exception handling to this clas
                
             }
         }
-        public List<Character> Deserialization(List<Character> characters) // add exception handling
+        public List<Player> Deserialization(List<Player> characters) // add exception handling
         {
             try
             {
                 if (fileExists)
                 {
                     string jsonData = File.ReadAllText(jsonPath);
-                    return JsonSerializer.Deserialize<List<Character>>(jsonData);
+                    return JsonSerializer.Deserialize<List<Player>>(jsonData);
                 }
                 else
                 {
                     Serialization(characters);
                     string jsonData = File.ReadAllText(jsonPath);
-                    return JsonSerializer.Deserialize<List<Character>>(jsonData);
+                    return JsonSerializer.Deserialize<List<Player>>(jsonData);
                 }
             }
             catch (JsonException e)
             {
                 Console.WriteLine(e.Message);
-                return new List<Character>();
+                return new List<Player>();
             }
             catch (Exception e)
             {
                 Console.WriteLine(e.Message);
-                return new List<Character>();
+                return new List<Player>();
             }
         }
     }

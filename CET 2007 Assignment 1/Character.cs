@@ -37,12 +37,13 @@ namespace CET_2007_Assignment_1
         {
             health -= (damage - defence);
         }
+        public virtual void SpecialItems() { }
        
 
 
     }
 
-    internal abstract class Enemy : Character
+    internal class Enemy : Character
     { 
 
     }

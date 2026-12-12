@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -15,7 +16,7 @@ namespace CET_2007_Assignment_1
 
     internal class Knight : Player, ISpecialAction
     {
-        public Knight(int id, int defence, string name, int health, int damage )
+        public Knight(int id, int defence, string name, int health, int damage)
         {
             this.id = id;
             this.defence = defence;
@@ -38,7 +39,15 @@ namespace CET_2007_Assignment_1
             }
 
         }
+        public override void SpecialItems()// healing potion
+        {
+            health = health + 40;
+            if (health > 100)
+            {
+                health = 100;
+            }
 
+        }
     }
 
     internal class Archer : Player, ISpecialAction
@@ -64,6 +73,17 @@ namespace CET_2007_Assignment_1
 
             }
         }
+        public override void SpecialItems()
+        {
+            if (defence < 50)
+            {
+                defence = defence + 15;
+            }
+            else
+            {
+                defence = 50;
+            }
+        }
     }
 
     internal class Mage : Player, ISpecialAction
@@ -82,7 +102,7 @@ namespace CET_2007_Assignment_1
         }
         public void SpecialAction(bool UseAbility, Character target)
         {
-            if (UseAbility )
+            if (UseAbility)
             {
                 health = health + 40;
                 if (health > 100)
@@ -90,8 +110,17 @@ namespace CET_2007_Assignment_1
                     health = 100;
                 }
             }
-
         }
+        public override void SpecialItems()// healing potion
+        {
+                health = health + 10;
+                if (health > 100)
+                {
+                    health = 100;
+                }
+        }   
+
+        
     }
     internal class PlayerFactory
     {
@@ -106,10 +135,13 @@ namespace CET_2007_Assignment_1
                 case "mage":
                     return new Mage(id, defence, name, health, damage);
                 default:
-                    // put in an exception here when developing the exception handling
+                   
+                    throw new InvalidPlayerException();
             }
         }
 
     }
+            
 
 }
+
