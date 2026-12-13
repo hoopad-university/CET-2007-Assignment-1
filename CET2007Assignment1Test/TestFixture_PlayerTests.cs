@@ -64,7 +64,7 @@ namespace CET2007Assignment1Test
             Assert.ThrowsException<InvalidPlayerException>(() => factory.CreatePlayer("No_Mage", 30, 30, "the mage", 100, 25));
         }
         [TestMethod]
-        public void FactoryDefaultCase_EmptyParameter_ThrowsInvalidPlayerException()
+        public void FactoryDefaultCase_EmptyString_ThrowsInvalidPlayerException()
         {
             Assert.ThrowsException<InvalidPlayerException>(() => factory.CreatePlayer("", 30, 30, "", 100, 25));
         }
