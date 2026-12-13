@@ -6,7 +6,12 @@ using System.Threading.Tasks;
 
 namespace CET_2007_Assignment_1
 {
+    /// <summary>
+    /// The game class is the main class of the game.
+    /// The game classes uses all other classes to create the required game functionality.
+    /// </summary>
     internal class Game
+
     {
         private bool gameStarted = false;
         int desicison = 0;
@@ -19,8 +24,10 @@ namespace CET_2007_Assignment_1
 
         bool characterSelection = false;
 
-
-        public  Game() 
+        /// <summary>
+        /// The constructer calls the player factory class to create and list of player objects to serialize and store in a JSON file.
+        /// </summary>
+        public Game() 
         {
             PlayerFactory playerFactory = new PlayerFactory();
             characters = new List<Player> { playerFactory.CreatePlayer("knight", 1, 10, "The Knight", 100, 20),
@@ -33,6 +40,10 @@ namespace CET_2007_Assignment_1
            
 
         }
+        /// <summary>
+        /// Prompts for a character ID, searches the character collection, and displays the matching character.
+        /// </summary>
+        /// <exception cref="InvalidPlayerException">Thrown when no character matches the entered ID.</exception>
         public void SearchForCharacters()
         {
             Console.WriteLine("Please enter the id of the character you want to search for: " +
@@ -50,6 +61,10 @@ namespace CET_2007_Assignment_1
                 throw new InvalidPlayerException();
             }
         }
+
+        /// <summary>
+        /// This methods sorts the lists of players and displays the sortted list.
+        /// </summary>
         public void SortCharacters()
         {
             SearchAndSort.BubbleSort(characters);
@@ -58,6 +73,10 @@ namespace CET_2007_Assignment_1
                 Console.WriteLine("Here is the sorted Character ID: " + character.id + ", and the name: " + character.name);
             }
         }
+
+        /// <summary>
+        /// Displayes player information for all players in the list of objects.
+        /// </summary>
         public void ShowCharacterInfo()
         {
             foreach (var character in characters)
@@ -67,7 +86,11 @@ namespace CET_2007_Assignment_1
             }
         }
 
-        public void CharacterSelect()// Creates player and enemy objects
+        /// <summary>
+        /// Creates a while loop which prompts the user to select a character from the list of players.
+        /// The only way to break the while loop is to select a valid character from the list of players.
+        /// </summary>
+        public void CharacterSelect()
         {
             while (!characterSelection)
             {
@@ -93,6 +116,17 @@ namespace CET_2007_Assignment_1
 
         }
 
+        /// <summary>
+        /// The main loop of the game.
+        /// This method has three while loops. 
+        /// Thhe first while loop is created when gameStarted equals false. 
+        /// The only way to exit the loop is to start or exit the game.
+        /// Now that the game has started the second while loop starts.
+        /// In the second loop the player is prompted to select a character from the list of players.
+        /// This while is where the main game takes place and where the player adn enemy methods are called.
+        /// All actions taken in the third loop are recorded to a text file.
+        /// The game only ends when the player or enemy dies.
+        /// </summary>
         public void GameLoop()
         {
            characters = characterLogs.Deserialization(characters);
@@ -100,6 +134,7 @@ namespace CET_2007_Assignment_1
             Console.WriteLine("Welcome to the Game!");
             while (!gameStarted)
             {
+                Console.WriteLine("--------------------------------------------------------------------");
                 Console.WriteLine("--------------------------------------------------------------------");
                 try
                 {
@@ -145,15 +180,17 @@ namespace CET_2007_Assignment_1
                 {
                     Console.WriteLine("Please try again as an error has occurred");
                 }
-               
 
 
-            }
 
-       
+            }// This loops is created to detemine the decision of the player to start the game or exit the game.
+             // The loop will continue until the player starts the game or exits the game.
 
 
-            while (gameStarted)
+
+
+            while (gameStarted)// This loop is created to determine the actions of the player and enemy.
+                               // The loop will continue until either the player or enemy dies.
             {
                 try
                 {

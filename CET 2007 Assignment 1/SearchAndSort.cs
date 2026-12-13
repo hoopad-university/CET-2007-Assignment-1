@@ -8,6 +8,15 @@ namespace CET_2007_Assignment_1
 {
     internal class SearchAndSort
     {
+        /// <summary>
+        /// Searches a sorted list of players for a sprcific value using binary search.
+        /// </summary>
+        /// <remarks>The list must be sorted by player identifier.</remarks>
+        /// <param name="characters">The sorted list of players to search.</param>
+        /// <param name="target">The player identifier to locate.</param>
+        /// <param name="left">The index of the first element.</param>
+        /// <param name="right">The index of the last element to campare. .</param>
+       
         public static int BinarySearch(List<Player> characters,
             int target, int left, int right)
         {
@@ -24,6 +33,10 @@ namespace CET_2007_Assignment_1
             else
                 return BinarySearch(characters, target, left, mid - 1);
         }
+        /// <summary>
+        /// Sorts a list using Buuble sort algorithm.
+        /// </summary>
+        /// <param name="characters">The list of players to sort.</param>
         public static void BubbleSort(List<Player> characters)
         {
             for (int i = 0; i < characters.Count - 1; i++)
