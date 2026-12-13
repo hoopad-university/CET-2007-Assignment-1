@@ -24,7 +24,7 @@ namespace CET_2007_Assignment_1
             else
                 return BinarySearch(characters, target, left, mid - 1);
         }
-        public void BubbleSort(List<Player> characters)
+        public static void BubbleSort(List<Player> characters)
         {
             for (int i = 0; i < characters.Count - 1; i++)
             {

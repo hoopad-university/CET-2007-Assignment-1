@@ -67,12 +67,12 @@ namespace CET_2007_Assignment_1 // add try catch exception handling to this clas
             catch (JsonException e)
             {
                 Console.WriteLine(e.Message);
-                return new List<Player>();
+                return characters;
             }
             catch (Exception e)
             {
                 Console.WriteLine(e.Message);
-                return new List<Player>();
+                return characters;
             }
         }
     }

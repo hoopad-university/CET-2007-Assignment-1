@@ -26,7 +26,7 @@ namespace CET_2007_Assignment_1
             try
             {
                 string entry = "[" + DateTime.Now.ToString("HH:mm:ss") + "] " + message + "\n";
-                Console.WriteLine(entry);
+
                 File.AppendAllText(logPath, entry);
             }
             

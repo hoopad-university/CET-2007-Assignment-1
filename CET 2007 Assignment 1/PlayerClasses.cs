@@ -30,7 +30,7 @@ namespace CET_2007_Assignment_1
         }
 
 
-        public void SpecialAction(bool UseAbility, Character target)
+        public override void SpecialAction(bool UseAbility, Character target)
         {
             if (UseAbility)
             {
@@ -65,7 +65,7 @@ namespace CET_2007_Assignment_1
 
 
         }
-        public void SpecialAction(bool UseAbility, Character target)
+        public override void SpecialAction(bool UseAbility, Character target)
         {
             if (UseAbility)
             {
@@ -100,7 +100,7 @@ namespace CET_2007_Assignment_1
 
 
         }
-        public void SpecialAction(bool UseAbility, Character target)
+        public override void SpecialAction(bool UseAbility, Character target)
         {
             if (UseAbility)
             {
@@ -124,7 +124,7 @@ namespace CET_2007_Assignment_1
     }
     internal class PlayerFactory
     {
-        public ISpecialAction CreatePlayer(string playerType, int id, int defence, string name, int health, int damage)
+        public Player CreatePlayer(string playerType, int id, int defence, string name, int health, int damage)
         {
             switch (playerType.ToLower())
             {

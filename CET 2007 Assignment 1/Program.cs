@@ -9,7 +9,9 @@ namespace CET_2007_Assignment_1
     internal class Program
     {
         static void Main(string[] args)
-        { Console.WriteLine("Hello World!");
+        {
+            Game game = new Game();
+            game.GameLoop();
         }
     }
 }
